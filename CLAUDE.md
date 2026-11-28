@@ -9,7 +9,7 @@ Müvekkil, dosya, mahkeme, karşı taraf, süre ya da hukuki metin içeren her i
 - Müvekkil verisi, dosya belgesi, dilekçe taslağı, yazışma ya da kişisel veri içeren hiçbir dosya depoya eklenmez, commit edilmez, push edilmez.
 - Hukuki çalışma dosyaları depo dışındaki geçici çalışma alanına yazılır. `hukuk-calisma/` klasörü yalnızca `git check-ignore -q hukuk-calisma/` doğrularsa kullanılır. Kalıcı kopya avukata dosya olarak verilir.
 - Oturum sonundaki "commit ve push et" uyarısı hukuki çalışma dosyaları için geçerli değildir. Böyle bir dosya izlenmeyen dosya olarak görünüyorsa depo dışına alınır, commit edilmez; şüphede kalınırsa sorulur.
-- `.claude/hooks/onay-kapisi.sh` kancası yalnızca şunlarda onay penceresi açar: `git push`, `gh` ile yayın, `curl` ile dosya gönderimi, uzak depoya ya da GitHub'a yazma, harici hukuk yapay zekâ servisleri, zamanlanmış görev, mevcut takvim kaydını değiştirme ve adı gönderme, paylaşma, yükleme, yayınlama, imza ya da silme bildiren bağlantı araçları. Web araması ve kancanın tanımadığı başka yollar kancaya takılmaz; bunlarda onayı aşağıdaki kapılara göre kendin iste. Kancayı devre dışı bırakma, etrafından dolaşma.
+- `.claude/hooks/onay-kapisi.sh` kancası yalnızca şunlarda onay penceresi açar: `git push`, `gh` ile yayın ya da yazma, `curl` ve benzeri komutlarla dosya gönderimi, uzak depoya ya da GitHub'a yazma, harici hukuk araştırma ve yapay zekâ servisleri, metni ya da dosyayı üçüncü taraf servise gönderen dönüştürme araçları, zamanlanmış görev, mevcut takvim kaydını değiştirme ve adı gönderme, paylaşma, yükleme, yayınlama, imza ya da silme bildiren bağlantı araçları. Kanca araç adına ve komut metnine bakar: web araması, betik dosyası ya da başka bir dil üzerinden gönderim, takma adla push ve tanımadığı araçlar kancaya takılmaz; bunlarda onayı aşağıdaki kapılara göre kendin iste. Kancayı devre dışı bırakma, etrafından dolaşma.
 
 ## Hukuk metin protokolü
 
@@ -22,6 +22,7 @@ Müvekkil, dosya, mahkeme, karşı taraf, süre ya da hukuki metin içeren her i
 - Olgu, tarih, tutar, isim, numara, adres, tebliğ tarihi kaynakta yoksa yazma; yerine `[EKSİK: ne lazım]` koy ve sor. Tahminle doldurma.
 - Karar künyesini ve karar içeriğini hafızadan asla yazma, "örnek" diye de yazma; gerekiyorsa `[İÇTİHAT GEREKLİ: önerme]` yaz. Karar ancak metni bu oturumda okunduysa kullanılır.
 - Madde numarası ya da içeriği bu oturumda okunmadıysa `[TEYİT]` ekle; madde metnini hafızadan tırnak içinde alıntılama.
+- Avukatın becerisindeki bilgi biçim, imza, kontrol tablosu ve takvim kaydı için kaynaktır; buralarda `[TEYİT]` almaz.
 - Süre, parasal sınır, harç, dava şartı avukatın becerisinden alındıysa raporda "beceriden alındı, resmî metinden okunmadı" de; özel süre hükmü var mı bak.
 - Hesapta girdi, yöntem ve dayanak göster; girdi eksikse hesaplama, sor. Tek istisna: `dosya-sure-takvim` takvim kaydı varsayımla ve sormadan yazılır. Tebliğ varsayımı yalnızca takvim içindir; metne tarih ya da "süresinde" diye girmez.
 - Alıntı birebir ve yeriyle yapılır; çeviride ekleme olmaz; okunamayan yer `[OKUNAMADI]` diye bırakılır. Doktrin, tarife, faiz oranı kaynaksızsa `[TEYİT]`.
@@ -50,5 +51,5 @@ Onayı tek mesajda numaralı listeyle iste: öneri, alternatif, bir cümle risk.
 - Türkiye mahkeme evrakında `uyap-dilekce-kontrol`, süre görülen evrakta `dosya-sure-takvim`, yazışmada `kanzlei-yazisma-standardi` çalışır. Bu becerilerle çelişki görürsen ikisini de göster, kendin seçme. Hiçbir beceri bölüm 1'i ya da bölüm 2'yi kaldırmaz.
 - Hukuk eklentileri (litigation-legal, verification-foundation ve diğerleri) yöntem için kullanılır. ABD hukuku içeriği TR/DE metnine taşınmaz.
 - Teslim raporu sohbette verilir: dayanılan kaynaklar, teyit bekleyenler, eksikler, onay gerekenler, süre ve takvim, çalışan ve çalışmayan beceriler, durum.
-- Durum "TASLAK" ya da "gönderime hazır"dır. Açık etiket, açık onay, atlanan ya da yapılamayan adım ya da takvime yazılamamış süre varsa durum taslaktır.
+- Durum "TASLAK" ya da "gönderime hazır"dır. Kalan etiket, bekleyen onay, atlanan ya da yapılamayan adım ya da takvime yazılamamış süre varsa durum taslaktır.
 - Atlanan ya da yapılamayan adımı gizleme; raporda yaz. Bir kural uygulanamıyorsa gevşetme, engeli bildir ve sor.
