@@ -2,7 +2,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "^(mcp__|Bash$|Monitor$|CronCreate$)",
+        "matcher": "^(mcp__|Bash$|Monitor$)",
         "hooks": [
           {
             "type": "command",
