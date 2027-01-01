@@ -2,3 +2,4 @@
 cache/
 .graphify_*
 manifest.json
+cost.json
